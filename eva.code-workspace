@@ -17,6 +17,9 @@
 		},
 		{
 			"path": "../../../Signio"
+		},
+		{
+			"path": "../../../eva-api-go"
 		}
 	],
 	"settings": {
