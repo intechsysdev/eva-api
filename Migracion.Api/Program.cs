@@ -212,7 +212,39 @@ builder.Services.AddSwaggerGen(c =>
 // Servidor MCP (/mcp): consultas de solo lectura para modelos de IA. Ver Mcp/README.md
 builder.AddEvaMcp();
 
+// CORS: el portal seguimiento-online (SPA en Azure Static Web Apps) llama este API
+// directo desde el navegador. Sin esto el navegador bloquea la llamada ("Failed to
+// fetch"). Los orígenes salen de Cors:Origenes, como lista JSON o como texto
+// separado por ; o , (útil en variable de entorno: Cors__Origenes=https://a;https://b).
+// Sin orígenes configurados no se permite ningún origen externo: la app móvil y los
+// servicios no usan CORS, así que no se ven afectados.
+const string PoliticaCors = "PortalSeguimiento";
+var seccionCors = configuration.GetSection("Cors:Origenes");
+var origenesCors = (seccionCors.Value is { } textoOrigenes
+        ? textoOrigenes.Split(new[] { ';', ',' }, StringSplitOptions.RemoveEmptyEntries)
+        : seccionCors.Get<string[]>() ?? Array.Empty<string>())
+    .Select(o => o.Trim().TrimEnd('/'))
+    .Where(o => o.Length > 0)
+    .Distinct(StringComparer.OrdinalIgnoreCase)
+    .ToArray();
+
+builder.Services.AddCors(options => options.AddPolicy(PoliticaCors, policy =>
+{
+    if (origenesCors.Length > 0)
+    {
+        policy.WithOrigins(origenesCors)
+              .AllowAnyMethod()
+              .AllowAnyHeader()
+              // El navegador guarda la respuesta de la verificación previa (OPTIONS)
+              // una hora y no la repite en cada llamada.
+              .SetPreflightMaxAge(TimeSpan.FromHours(1));
+    }
+}));
+
 var app = builder.Build();
+
+app.Logger.LogInformation("CORS: orígenes permitidos {Origenes}",
+    origenesCors.Length > 0 ? string.Join(", ", origenesCors) : "(ninguno)");
 
 // Debe ir de primero para capturar cualquier excepción del pipeline
 app.UseMiddleware<ExceptionHandlingMiddleware>();
@@ -222,6 +254,10 @@ app.UseSwaggerUI();
 
 app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "EVA.API V2"));
 app.UseHttpsRedirection();
+
+// Antes de la autenticación y del rate limiter: la verificación previa (OPTIONS)
+// del navegador no trae credenciales y debe responderse aquí mismo.
+app.UseCors(PoliticaCors);
 
 app.UseAuthentication();
 app.UseAuthorization();
