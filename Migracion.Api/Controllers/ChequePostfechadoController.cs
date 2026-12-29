@@ -12,6 +12,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Cheques posfechados recibidos en un recaudo.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -24,6 +25,10 @@ namespace Migracion.Api.Controllers
             _chequePosfechadoQueries = chequePosfechadoQueries;
         }
 
+        /// <summary>Consultar los cheques posfechados de un recibo</summary>
+        /// <remarks>
+        /// Devuelve los cheques registrados con el número y la fecha del recibo.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}/{reg}/{teri}/{num}/{entdt}")]
         public async Task<List<mob_rrcheckposE>> GetList(string cmpy, string reg, string teri, string num, string entdt)
@@ -32,6 +37,11 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Registrar un cheque posfechado</summary>
+        /// <remarks>
+        /// Si ya existe un registro con la misma clave (compañía, territorio, número y fecha), no lo modifica y
+        /// responde `0`. Devuelve `1` cuando lo guardó.
+        /// </remarks>
         [HttpPost]
         [Route("Insert")]
         public int Insert(mob_rrcheckposE cheque)

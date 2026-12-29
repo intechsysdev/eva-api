@@ -13,6 +13,7 @@ using System.Threading.Tasks;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Catálogo de territorios.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -25,6 +26,10 @@ namespace Migracion.Api.Controllers
             _territorioQueries = territorioQueries;
         }
 
+        /// <summary>Listar los territorios</summary>
+        /// <remarks>
+        /// Devuelve los territorios que tienen usuarios asignados. No recibe parámetros.
+        /// </remarks>
         [HttpGet]
         [Route("GetList")]
         public async Task<List<TerritorioE>> GetList()

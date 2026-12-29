@@ -10,6 +10,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Perfil que cumple cada contacto dentro de un cliente.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -22,6 +23,11 @@ namespace Migracion.Api.Controllers
             _conperClientesQueries = conperClientesQueries;
         }
 
+        /// <summary>Listar los perfiles de contacto de los clientes de un usuario</summary>
+        /// <remarks>
+        /// Devuelve qué perfil tiene cada contacto en cada sucursal. Aunque la ruta dice `Reg`, el filtro es
+        /// por **usuario**.
+        /// </remarks>
         [HttpGet]
         [Route("GetListByReg/{cmpy}/{codUsu}")]
         public async Task<List<mob_rconperclienteE>> GetList(string cmpy, string codUsu)
@@ -29,6 +35,11 @@ namespace Migracion.Api.Controllers
             return await _conperClientesQueries.GetList(cmpy, codUsu);
         }
 
+        /// <summary>Asignar un perfil a un contacto</summary>
+        /// <remarks>
+        /// Si ya existe un registro con la misma clave (compañía, contacto, cliente, sucursal y perfil), no lo
+        /// modifica y responde `0`. Devuelve `1` cuando lo guardó.
+        /// </remarks>
         [HttpPost]
         [Route("Insert")]
         public int Insert(mob_rconperclienteCommand contacto)
@@ -36,6 +47,11 @@ namespace Migracion.Api.Controllers
             return _conperClientesQueries.Insert(contacto);
         }
 
+        /// <summary>Quitar todos los perfiles de un cliente</summary>
+        /// <remarks>
+        /// Borra los perfiles de todos los contactos de la sucursal. Devuelve las filas borradas: `0` significa
+        /// que no había nada que borrar. No se puede deshacer.
+        /// </remarks>
         [HttpDelete]
         [Route("Delete/{cmpy}/{cus}/{succli}")]
         public int Delete(string cmpy, string cus, string succli)
@@ -43,6 +59,11 @@ namespace Migracion.Api.Controllers
             return _conperClientesQueries.Delete(cmpy, cus, succli);
         }
 
+        /// <summary>Quitar los perfiles de un contacto</summary>
+        /// <remarks>
+        /// Borra todos los perfiles que tiene el contacto en la sucursal. Devuelve las filas borradas: `0`
+        /// significa que no había nada que borrar. No se puede deshacer.
+        /// </remarks>
         [HttpDelete]
         [Route("DeleteByContacto/{cmpy}/{cus}/{succli}/{codcon}")]
         public int DeleteByContacto(string cmpy, string cus, string succli, string codcon)
@@ -50,6 +71,11 @@ namespace Migracion.Api.Controllers
             return _conperClientesQueries.DeleteByContacto(cmpy, cus, succli, codcon);
         }
 
+        /// <summary>Quitar un perfil de un contacto</summary>
+        /// <remarks>
+        /// Borra ese perfil del contacto en todas las sucursales del cliente. Devuelve las filas borradas: `0`
+        /// significa que no había nada que borrar. No se puede deshacer.
+        /// </remarks>
         [HttpDelete]
         [Route("DeleteByPerfil/{cmpy}/{cus}/{codcon}/{codper}")]
         public int DeleteByPerfil(string cmpy, string cus, string codcon, string codper)

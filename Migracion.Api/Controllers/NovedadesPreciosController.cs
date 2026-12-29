@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Catálogo de novedades al chequear un precio.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _novedadesPreciosQueries = novedadesPreciosQueries;
         }
 
+        /// <summary>Listar las novedades de precio</summary>
+        /// <remarks>
+        /// Devuelve las novedades que se pueden marcar en un producto al hacer un chequeo.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_novedadpreciosE>> GetList(string cmpy)

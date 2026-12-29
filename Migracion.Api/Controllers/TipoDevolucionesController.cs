@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Catálogo de tipos de devolución.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _tipoDevolucionesQueries = tipoDevolucionesQueries;
         }
 
+        /// <summary>Listar los tipos de devolución</summary>
+        /// <remarks>
+        /// Devuelve las razones por las que un cliente puede devolver mercancía.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_tipodevE>> GetList(string cmpy)

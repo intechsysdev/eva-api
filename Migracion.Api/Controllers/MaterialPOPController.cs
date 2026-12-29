@@ -15,6 +15,7 @@ using System.Threading.Tasks;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Material publicitario (POP): catálogo, marcas y entregas a clientes.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -46,6 +47,10 @@ namespace Migracion.Api.Controllers
             _detallePOPQueries = detallePOPQueries;
         }
 
+        /// <summary>Listar el material POP</summary>
+        /// <remarks>
+        /// Devuelve todo el material de la compañía, activo e inactivo.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_rmaterialpopE>> GetList(string cmpy)
@@ -54,6 +59,10 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Listar el material POP por estado</summary>
+        /// <remarks>
+        /// Devuelve solo el material con el estado indicado.
+        /// </remarks>
         [HttpGet]
         [Route("GetListByStatus/{cmpy}/{status}")]
         public async Task<List<mob_rmaterialpopE>> GetListByStatus(string cmpy, string status)
@@ -63,6 +72,10 @@ namespace Migracion.Api.Controllers
             return responseJson;
         }
 
+        /// <summary>Crear un material POP</summary>
+        /// <remarks>
+        /// Agrega un material al catálogo.
+        /// </remarks>
         [HttpPost]
         [Route("Insert")]
         public TResult Insert([FromBody] mob_rmaterialpopE item)
@@ -70,6 +83,10 @@ namespace Migracion.Api.Controllers
             return _materialPOPCommand.Insert(item);
         }
 
+        /// <summary>Borrar un material POP</summary>
+        /// <remarks>
+        /// Lo quita del catálogo. No se puede deshacer.
+        /// </remarks>
         [HttpDelete]
         [Route("Delete/{id}")]
         public TResult Delete(int id)
@@ -77,6 +94,10 @@ namespace Migracion.Api.Controllers
             return _materialPOPCommand.Delete(id);
         }
 
+        /// <summary>Actualizar un material POP</summary>
+        /// <remarks>
+        /// Busca el material por su identificador y guarda los datos enviados.
+        /// </remarks>
         [HttpPut]
         [Route("Update")]
         public TResult Update([FromBody] mob_rmaterialpopE item)
@@ -84,6 +105,10 @@ namespace Migracion.Api.Controllers
             return _materialPOPCommand.Update(item);
         }
 
+        /// <summary>Listar las marcas de material POP</summary>
+        /// <remarks>
+        /// Devuelve todas las marcas, activas e inactivas.
+        /// </remarks>
         [HttpGet]
         [Route("GetListMarcas/{cmpy}")]
         public async Task<List<mob_rmarcaspopE>> GetListMarcas(string cmpy)
@@ -93,6 +118,10 @@ namespace Migracion.Api.Controllers
         }
 
 
+        /// <summary>Listar las marcas de material POP por estado</summary>
+        /// <remarks>
+        /// Devuelve solo las marcas con el estado indicado.
+        /// </remarks>
         [HttpGet]
         [Route("GetListMarcasByStatus/{cmpy}/{status}")]
         public async Task<List<mob_rmarcaspopE>> GetListMarcasByStatus(string cmpy, string status)
@@ -103,6 +132,10 @@ namespace Migracion.Api.Controllers
         }
 
 
+        /// <summary>Crear una marca de material POP</summary>
+        /// <remarks>
+        /// Agrega una marca al catálogo.
+        /// </remarks>
         [HttpPost]
         [Route("InsertMarca")]
         public TResult InsertMarca( [FromBody] mob_rmarcaspopE item)
@@ -110,6 +143,10 @@ namespace Migracion.Api.Controllers
             return _marcasPOPCommand.Insert(item);
         }
 
+        /// <summary>Borrar una marca de material POP</summary>
+        /// <remarks>
+        /// La quita del catálogo. No se puede deshacer.
+        /// </remarks>
         [HttpDelete]
         [Route("DeleteMarca/{id}")]
         public TResult DeleteMarca(int id)
@@ -117,6 +154,10 @@ namespace Migracion.Api.Controllers
             return _marcasPOPCommand.Delete(id);
         }
 
+        /// <summary>Actualizar una marca de material POP</summary>
+        /// <remarks>
+        /// Busca la marca por su identificador y guarda los datos enviados.
+        /// </remarks>
         [HttpPut]
         [Route("UpdateMarca")]
         public TResult UpdateMarca([FromBody] mob_rmarcaspopE item)
@@ -125,6 +166,11 @@ namespace Migracion.Api.Controllers
         }
 
         //Movimientos
+        /// <summary>Listar las entregas de material</summary>
+        /// <remarks>
+        /// Devuelve los encabezados: a quién se le entregó y quién lo hizo. Los materiales están en
+        /// `GetListDetalles`.
+        /// </remarks>
         [HttpGet]
         [Route("GetListMovimientos/{cmpy}")]
         public async Task<List<mob_rpope>> GetListMovimientos(string cmpy)
@@ -133,6 +179,10 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Registrar una entrega de material</summary>
+        /// <remarks>
+        /// Guarda el encabezado de la entrega. Los materiales se envían aparte con `InsertDetalle`.
+        /// </remarks>
         [HttpPost]
         [Route("InsertMovimiento")]
         public TResult InsertMovimiento([FromBody] mob_rpope item)
@@ -140,6 +190,10 @@ namespace Migracion.Api.Controllers
             return _movimientoPOPCommand.Insert(item);
         }
 
+        /// <summary>Borrar una entrega de material</summary>
+        /// <remarks>
+        /// Borra el encabezado de la entrega. No se puede deshacer.
+        /// </remarks>
         [HttpDelete]
         [Route("DeleteMovimiento/{cmpy}/{id}")]
         public TResult DeleteMovimiento(string cmpy, int id)
@@ -147,6 +201,10 @@ namespace Migracion.Api.Controllers
             return _movimientoPOPCommand.Delete(cmpy, id);
         }
 
+        /// <summary>Actualizar una entrega de material</summary>
+        /// <remarks>
+        /// Busca la entrega por compañía e identificador.
+        /// </remarks>
         [HttpPut]
         [Route("UpdateMovimiento")]
         public TResult UpdateMovimiento([FromBody] mob_rpope item)
@@ -155,6 +213,10 @@ namespace Migracion.Api.Controllers
         }
 
         //Detalle
+        /// <summary>Listar los materiales entregados</summary>
+        /// <remarks>
+        /// Devuelve los materiales y cantidades de todas las entregas de la compañía.
+        /// </remarks>
         [HttpGet]
         [Route("GetListDetalles/{cmpy}")]
         public async Task<List<mob_rdetallepopE>> GetListDetalles(string cmpy)
@@ -163,6 +225,10 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Agregar un material a una entrega</summary>
+        /// <remarks>
+        /// Guarda qué material se entregó y cuánto.
+        /// </remarks>
         [HttpPost]
         [Route("InsertDetalle")]
         public TResult InsertDetalle([FromBody] mob_rdetallepopE item)
@@ -170,6 +236,10 @@ namespace Migracion.Api.Controllers
             return _detallePOPCommand.Insert(item);
         }
 
+        /// <summary>Quitar un material de una entrega</summary>
+        /// <remarks>
+        /// Borra ese material de la entrega indicada. No se puede deshacer.
+        /// </remarks>
         [HttpDelete]
         [Route("DeleteDetalle/{cmpy}/{id}/{idmaterial}")]
         public TResult DeleteDetalle(string cmpy, int id,int idmaterial)
@@ -177,6 +247,12 @@ namespace Migracion.Api.Controllers
             return _detallePOPCommand.Delete(cmpy, id, idmaterial);
         }
 
+        /// <summary>Buscar entregas de material con filtros</summary>
+        /// <remarks>
+        /// Es una consulta: no modifica nada. Devuelve entregas y materiales con los nombres del cliente, el
+        /// vendedor y la marca. Las fechas y la compañía son obligatorias; las listas que no se usan deben ir
+        /// vacías (`[]`).
+        /// </remarks>
         [HttpPost]
         [Route("GetFiltersList")]
         public async Task<List<MovimientoMaterialDto>> GetFiltersList([FromBody] FilterMaterialPOPDto filter)

@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Líneas de producto, completas o por vendedor.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _lineaProductosQueries = lineaProductosQueries;
         }
 
+        /// <summary>Listar las líneas de producto</summary>
+        /// <remarks>
+        /// Devuelve lo mismo que `Lineas/GetList`.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_rlineaE>> GetList(string cmpy)
@@ -29,6 +34,10 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Listar las líneas que maneja un vendedor</summary>
+        /// <remarks>
+        /// Solo trae las líneas en las que el vendedor tiene productos asignados.
+        /// </remarks>
         [HttpGet]
         [Route("GetListByCodUse/{cmpy}/{codUsu}")]
         public async Task<List<mob_rlineaE>> GetListByCodUse(string cmpy, string codUsu)

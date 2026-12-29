@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Presupuesto de productos por zona.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _presupuestosQueries = presupuestosQueries;
         }
 
+        /// <summary>Consultar el presupuesto de un vendedor</summary>
+        /// <remarks>
+        /// Devuelve el presupuesto por producto de la zona del vendedor.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}/{codUsu}")]
         public async Task<List<mob_restzonaE>> GetList(string cmpy, string codUsu)

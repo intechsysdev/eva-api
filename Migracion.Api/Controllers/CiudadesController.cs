@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Catálogo de ciudades.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _districtQueries = districtQueries;
         }
 
+        /// <summary>Listar las ciudades</summary>
+        /// <remarks>
+        /// Devuelve las ciudades o distritos de la compañía.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_districtE>> GetList(string cmpy)

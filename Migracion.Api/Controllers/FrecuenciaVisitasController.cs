@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Catálogo de frecuencias de visita.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _frecuenciaQueries = frecuenciaQueries;
         }
 
+        /// <summary>Listar las frecuencias de visita</summary>
+        /// <remarks>
+        /// Devuelve cada cuánto se puede programar la visita a un cliente.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_rfrecuenciavisitaE>> GetList(string cmpy)

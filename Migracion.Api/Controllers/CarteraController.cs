@@ -12,6 +12,7 @@ using static QuestPDF.Helpers.Colors;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Facturas por cobrar y pagos de los clientes, con envío del recibo por WhatsApp y correo.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -42,6 +43,11 @@ namespace Migracion.Api.Controllers
                 payment.csh_tipo_abono,
                 payment.csh_referencia);
 
+        /// <summary>Listar las facturas por cobrar de un vendedor</summary>
+        /// <remarks>
+        /// Devuelve la cartera pendiente de los clientes del vendedor. Es la que descarga la app al
+        /// sincronizar.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}/{codusu}")]
         public async Task<List<mob_carteraE>> GetList(string cmpy, string codusu)
@@ -51,6 +57,16 @@ namespace Migracion.Api.Controllers
         }
 
 
+        /// <summary>Registrar un pago</summary>
+        /// <remarks>
+        /// Guarda el pago con una fila por cada factura de `facturas`. Si la transacción y la factura ya
+        /// existen, las actualiza: se puede reenviar sin duplicar.
+        ///
+        /// Si el pago es en `EFECTIVO` y no está `RECHAZADA`, además genera el recibo en PDF y **lo envía al
+        /// cliente** por WhatsApp y correo.
+        ///
+        /// Responde siempre con 200: el resultado real está en `StatusCode` y `Message` dentro del cuerpo.
+        /// </remarks>
         [AllowAnonymous]
         [HttpPost]
         [Route("GenerateCashRecp")]
@@ -126,6 +142,14 @@ namespace Migracion.Api.Controllers
             }
         }
 
+        /// <summary>Actualizar el estado de un pago</summary>
+        /// <remarks>
+        /// Cambia el estado de todas las facturas de la transacción. Lo llama la pasarela de pagos cuando
+        /// confirma o rechaza.
+        ///
+        /// Si encuentra el pago, vuelve a generar el recibo y **puede enviarlo al cliente** por WhatsApp y
+        /// correo. Responde siempre con 200: revise `StatusCode` en el cuerpo.
+        /// </remarks>
         [AllowAnonymous]
         [HttpPost]
         [Route("UpdateCashRecp")]
@@ -205,6 +229,14 @@ namespace Migracion.Api.Controllers
             }
         }
 
+        /// <summary>Aplicar las transferencias bancarias confirmadas</summary>
+        /// <remarks>
+        /// Proceso masivo: busca los pagos pendientes que el banco ya confirmó, los marca como aplicados y
+        /// **envía el recibo a cada cliente** por WhatsApp y correo.
+        ///
+        /// El cuerpo es la configuración de envío de la compañía, en pares clave y valor. Está pensado para una
+        /// tarea programada, no para probarlo a mano.
+        /// </remarks>
         [AllowAnonymous]
         [HttpPost]
         [Route("UpdatePaymentsFromTransfers")]
@@ -292,6 +324,10 @@ namespace Migracion.Api.Controllers
             }
         }
 
+        /// <summary>Listar los pagos recientes de un territorio</summary>
+        /// <remarks>
+        /// Devuelve los pagos de los últimos `dias` días, tanto aplicados como en proceso.
+        /// </remarks>
         [AllowAnonymous]
         [HttpGet]
         [Route("GetPaymentsByUser/{cmpy}/{reg}/{teri}/{dias}")]
@@ -300,6 +336,13 @@ namespace Migracion.Api.Controllers
             return await _carteraQueries.GetPaymentByUser(cmpy, reg, teri, dias);
         }
 
+        /// <summary>Consultar las facturas que un cliente puede pagar en línea</summary>
+        /// <remarks>
+        /// Devuelve las facturas habilitadas para pago electrónico. **No es la cartera completa**: una factura
+        /// puede deberse y no aparecer aquí.
+        ///
+        /// Responde 400 si falta la compañía o el cliente.
+        /// </remarks>
         [AllowAnonymous]
         [HttpGet]
         [Route("GetCustomerInvoicesWompy/{cmpy}/{customerCode}")]
@@ -320,6 +363,10 @@ namespace Migracion.Api.Controllers
             return await _carteraQueries.GetCustomerInvoicesWompy(cmpy, customerCode);
         }
 
+        /// <summary>Listar los pagos recientes de un cliente</summary>
+        /// <remarks>
+        /// Devuelve los pagos del cliente en los últimos `dias` días, tanto aplicados como en proceso.
+        /// </remarks>
         [AllowAnonymous]
         [HttpGet]
         [Route("GetPaymentsByCust/{cmpy}/{reg}/{teri}/{cust}/{dias}")]
@@ -328,6 +375,10 @@ namespace Migracion.Api.Controllers
             return await _carteraQueries.GetPaymentByCust(cmpy, reg, teri, cust, dias);
         }
 
+        /// <summary>Saber si un pago ya está registrado</summary>
+        /// <remarks>
+        /// Responde `true` en `ResultData` si la transacción ya tiene un pago para esa factura.
+        /// </remarks>
         [AllowAnonymous]
         [HttpGet]
         [Route("CheckPaymentExists/{cmpy}/{transaccionNumero}/{inv}")]

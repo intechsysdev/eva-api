@@ -10,6 +10,7 @@ using System.Text.Json.Nodes;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Recepción de mensajes y respuestas de WhatsApp.</summary>
     [Route("api/[controller]")]
     [ApiController]
     public class WhatsAppController : ControllerBase
@@ -28,6 +29,16 @@ namespace Migracion.Api.Controllers
             _logger = logger;
         }
 
+        /// <summary>Recibir eventos de WhatsApp (Gupshup)</summary>
+        /// <remarks>
+        /// Lo llama Gupshup, no la app ni el portal. Guarda el evento recibido y, si el cliente respondió al
+        /// mensaje de autorización de datos, actualiza su consentimiento:
+        ///
+        /// - "Autorizo" o "Acepto": queda autorizado y se le envía la bienvenida.
+        /// - "No autorizo" o "No acepto": queda rechazado.
+        ///
+        /// Cualquier otro texto solo queda registrado. Su dirección es `/api/WhatsApp/callback`, sin `v1`.
+        /// </remarks>
         [HttpPost("callback")]
         public async Task<IActionResult> Callback([FromBody] GupshupCallback message)
         {

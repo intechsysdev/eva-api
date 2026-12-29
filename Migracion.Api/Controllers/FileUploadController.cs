@@ -18,6 +18,7 @@ using System.Threading.Tasks;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Carga de fotos y documentos al servidor.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -34,13 +35,20 @@ namespace Migracion.Api.Controllers
             _logger = logger;
         }
 
-        /// <summary>
-        /// Guarda el archivo en FileSettings.UrlPath/{folder}. Responde "1" solo
-        /// cuando quedó escrito: antes cualquier error salía con 200 y el texto
-        /// de la excepción, y la app daba la foto por enviada aunque se perdiera.
-        /// 400 = el pedido no sirve (sin archivo, vacío, ruta inválida);
-        /// 500 = no se pudo escribir en el disco.
-        /// </summary>
+        /// <summary>Subir un archivo</summary>
+        /// <remarks>
+        /// **Es la forma recomendada de subir archivos.** Se envía como formulario (`multipart/form-data`) con
+        /// el campo `file`. `folder` es la subcarpeta de destino; se crea si no existe. Si ya hay un archivo
+        /// con ese nombre, lo reemplaza.
+        ///
+        /// Responde `"1"` solo cuando quedó escrito. Cualquier otra respuesta es un error: 400 si el archivo
+        /// falta, está vacío o el nombre no es válido; 500 si no se pudo escribir en el disco.
+        /// </remarks>
+        // Guarda el archivo en FileSettings.UrlPath/{folder}. Responde "1" solo
+        // cuando quedó escrito: antes cualquier error salía con 200 y el texto
+        // de la excepción, y la app daba la foto por enviada aunque se perdiera.
+        // 400 = el pedido no sirve (sin archivo, vacío, ruta inválida);
+        // 500 = no se pudo escribir en el disco.
         [HttpPost]
         [Route("Upload")]
         public ActionResult<string> Upload(IFormFile file, string folder = "")
@@ -78,6 +86,11 @@ namespace Migracion.Api.Controllers
             }
         }
 
+        /// <summary>Subir un archivo (versión anterior)</summary>
+        /// <remarks>
+        /// Se conserva por compatibilidad; en desarrollos nuevos use `Upload`. Responde 200 aunque falle: solo
+        /// `"1"` significa éxito y cualquier otro texto es el error.
+        /// </remarks>
         [HttpPost]
         [Route("UploadWeb")]
         public string UploadWeb(IFormFile file, string folder = "")
@@ -133,6 +146,11 @@ namespace Migracion.Api.Controllers
             return result;
         }
 
+        /// <summary>Reenviar un archivo del servidor (versión anterior)</summary>
+        /// <remarks>
+        /// Se conserva por compatibilidad; en desarrollos nuevos use `Upload`. No recibe el contenido del
+        /// archivo, sino la ruta de uno que ya está en el servidor.
+        /// </remarks>
         [HttpPost]
         [Route("UploadWebV2")]
         public Task<HttpResponseMessage> UploadWebV2(FileInfo fileInfo)

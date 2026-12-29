@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Opciones del menú principal que ve cada perfil en la app.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _menuppalQueries = menuppalQueries;
         }
 
+        /// <summary>Consultar el menú principal de un perfil</summary>
+        /// <remarks>
+        /// Devuelve las opciones de menú habilitadas para el perfil, con los textos en el idioma pedido.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}/{codper}/{idioma}")]
         public async Task<List<mob_rmenuppalE>> GetList(string cmpy, string codper, string idioma)

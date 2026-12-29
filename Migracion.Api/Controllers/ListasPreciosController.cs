@@ -10,6 +10,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Listas de precios disponibles para cada vendedor.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -22,6 +23,10 @@ namespace Migracion.Api.Controllers
             _listaPreciosQueries = listaPreciosQueries;
         }
 
+        /// <summary>Listar las listas de precios de un vendedor</summary>
+        /// <remarks>
+        /// Devuelve los códigos de lista que tienen productos asignados al vendedor.
+        /// </remarks>
         [HttpGet]
         [Route("GetListByCodUsu/{cmpy}/{codUsu}")]
         public async Task<List<mob_ritempricDto>> GetListByCodUsu(string cmpy, string codUsu)
@@ -30,6 +35,10 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Consultar los precios de una lista</summary>
+        /// <remarks>
+        /// Devuelve producto y precio, solo de los productos asignados al vendedor.
+        /// </remarks>
         [HttpGet]
         [Route("GetListProducts/{cmpy}/{lista}/{codUsu}")]
         public async Task<List<mob_ritempricE>> GetListProducts(string cmpy,string lista, string codUsu)

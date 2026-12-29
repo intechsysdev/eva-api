@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Catálogo de sublíneas de producto.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _sublineasQueries = sublineasQueries;
         }
 
+        /// <summary>Listar las sublíneas</summary>
+        /// <remarks>
+        /// Devuelve todas las sublíneas de la compañía, con la línea a la que pertenecen.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_rsublineasE>> GetList(string cmpy)
@@ -29,6 +34,10 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Listar las sublíneas de una línea</summary>
+        /// <remarks>
+        /// Úselo para llenar un filtro de sublínea cuando ya se eligió la línea.
+        /// </remarks>
         [HttpGet]
         [Route("GetListByLinea/{cmpy}/{linea}")]
         public async Task<List<mob_rsublineasE>> GetListByLinea(string cmpy, string linea)

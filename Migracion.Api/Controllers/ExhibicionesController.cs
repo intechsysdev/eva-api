@@ -16,6 +16,7 @@ using Migracion.Models.Dtos;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Exhibiciones negociadas en el punto de venta, sus fotos, su aprobación y sus catálogos.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -29,6 +30,11 @@ namespace Migracion.Api.Controllers
             _exhibicionQueries = exhibicionQueries;
         }
 
+        /// <summary>Registrar exhibiciones</summary>
+        /// <remarks>
+        /// Recibe una lista. Las que ya existen (misma clave) se dejan como están. `IsSuccess` en `true` indica
+        /// que la lista se procesó. Las fotos se envían aparte con `InsertPhoto`.
+        /// </remarks>
         [HttpPost]
         [Route("Insert/{cmpy}")]
         public TResult Insert(string cmpy, [FromBody] List<mob_rexhibicionE> lstExhibiciones)
@@ -36,6 +42,11 @@ namespace Migracion.Api.Controllers
             return _exhibicionCommand.Insert(cmpy, lstExhibiciones);
         }
 
+        /// <summary>Registrar las fotos de las exhibiciones</summary>
+        /// <remarks>
+        /// Recibe una lista con la referencia de cada foto; el archivo se sube con `FileUpload/Upload`. Las que
+        /// ya existen se dejan como están.
+        /// </remarks>
         [HttpPost]
         [Route("InsertPhoto/{cmpy}")]
         public TResult InsertPhoto(string cmpy, [FromBody] List<mob_rexhibicionfotoE> lstExhibicionesFotos)
@@ -43,6 +54,10 @@ namespace Migracion.Api.Controllers
             return _exhibicionCommand.InsertPhoto(cmpy, lstExhibicionesFotos);
         }
 
+        /// <summary>Crear estados de exhibición</summary>
+        /// <remarks>
+        /// Recibe una lista de estados para el catálogo.
+        /// </remarks>
         [HttpPost]
         [Route("InsertStatus/{cmpy}")]
         public int InsertStatus(string cmpy, List<mob_rstatusexhibicionE> lstExhibicionStatus)
@@ -50,6 +65,10 @@ namespace Migracion.Api.Controllers
             return _exhibicionCommand.InsertStatus(cmpy, lstExhibicionStatus);
         }
 
+        /// <summary>Crear categorías de exhibición</summary>
+        /// <remarks>
+        /// Recibe una lista de categorías para el catálogo.
+        /// </remarks>
         [HttpPost]
         [Route("InsertCategory/{cmpy}")]
         public int InsertCategory(string cmpy, List<mob_rcategoriaexhibicionE> lstExhibicionCategory)
@@ -57,6 +76,10 @@ namespace Migracion.Api.Controllers
             return _exhibicionCommand.InsertCategory(cmpy, lstExhibicionCategory);
         }
 
+        /// <summary>Crear clases de exhibición</summary>
+        /// <remarks>
+        /// Recibe una lista de clases para el catálogo.
+        /// </remarks>
         [HttpPost]
         [Route("InsertClass/{cmpy}")]
         public int InsertClass(string cmpy, List<mob_rclasexhibicionE> lstExhibicionClass)
@@ -64,6 +87,10 @@ namespace Migracion.Api.Controllers
             return _exhibicionCommand.InsertClass(cmpy, lstExhibicionClass);
         }
 
+        /// <summary>Crear tipos de exhibición</summary>
+        /// <remarks>
+        /// Recibe una lista de tipos para el catálogo.
+        /// </remarks>
         [HttpPost]
         [Route("InsertType/{cmpy}")]
         public int InsertType(string cmpy, List<mob_rtipoexhibicionE> lstExhibicionType)
@@ -71,6 +98,10 @@ namespace Migracion.Api.Controllers
             return _exhibicionCommand.InsertType(cmpy, lstExhibicionType);
         }
 
+        /// <summary>Asociar tipos a una clase de exhibición</summary>
+        /// <remarks>
+        /// Recibe una lista de parejas clase y tipo.
+        /// </remarks>
         [HttpPost]
         [Route("InsertClassType/{cmpy}")]
         public int InsertClassType(string cmpy, List<mob_rclasetipoeexhibicionE> lstExhibicionClassType)
@@ -79,6 +110,10 @@ namespace Migracion.Api.Controllers
         }
 
         //GET
+        /// <summary>Listar los estados de exhibición</summary>
+        /// <remarks>
+        /// Devuelve el catálogo de estados por los que pasa una exhibición.
+        /// </remarks>
         [HttpGet]
         [Route("GetStatusList/{cmpy}")]
         public async Task<List<mob_rstatusexhibicionE>> GetStatusList(string cmpy)
@@ -87,6 +122,10 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Listar las categorías de exhibición</summary>
+        /// <remarks>
+        /// Devuelve el catálogo de categorías.
+        /// </remarks>
         [HttpGet]
         [Route("GetCategoriesList/{cmpy}")]
         public async Task<List<mob_rcategoriaexhibicionE>> GetCategoriesList(string cmpy)
@@ -95,6 +134,10 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Listar las clases de exhibición</summary>
+        /// <remarks>
+        /// Devuelve el catálogo de clases.
+        /// </remarks>
         [HttpGet]
         [Route("GetClasessList/{cmpy}")]
         public async Task<List<mob_rclasexhibicionE>> GetClasessList(string cmpy)
@@ -103,6 +146,10 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Listar los tipos de exhibición</summary>
+        /// <remarks>
+        /// Devuelve el catálogo de tipos.
+        /// </remarks>
         [HttpGet]
         [Route("GetTypeList/{cmpy}")]
         public async Task<List<mob_rtipoexhibicionE>> GetTypeList(string cmpy)
@@ -111,6 +158,10 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Listar las parejas clase y tipo</summary>
+        /// <remarks>
+        /// Devuelve solo los códigos. Para ver los nombres use `GetTypeClassCompList`.
+        /// </remarks>
         [HttpGet]
         [Route("GetTypeClassList/{cmpy}")]
         public async Task<List<mob_rclasetipoeexhibicionE>> GetTypeClassList(string cmpy)
@@ -119,6 +170,10 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Listar las parejas clase y tipo con sus nombres</summary>
+        /// <remarks>
+        /// Sin `classId` devuelve todas; con `classId`, solo los tipos de esa clase.
+        /// </remarks>
         [HttpGet]
         [Route("GetTypeClassCompList")]
         public async Task<List<mob_rclasetipoeexhibicionDto>> GetTypeClassCompList(int? classId)
@@ -138,6 +193,10 @@ namespace Migracion.Api.Controllers
         }
 
         //Delete
+        /// <summary>Borrar un estado de exhibición</summary>
+        /// <remarks>
+        /// Lo quita del catálogo. No se puede deshacer.
+        /// </remarks>
         [HttpDelete]
         [Route("DeleteStatus/{id}")]
         public bool DeleteStatus(string id)
@@ -145,6 +204,10 @@ namespace Migracion.Api.Controllers
             return _exhibicionCommand.DeleteStatus(id);
         }
 
+        /// <summary>Borrar una categoría de exhibición</summary>
+        /// <remarks>
+        /// La quita del catálogo. No se puede deshacer.
+        /// </remarks>
         [HttpDelete]
         [Route("DeleteCategory/{id}")]
         public bool DeleteCategory(string id)
@@ -152,6 +215,10 @@ namespace Migracion.Api.Controllers
             return _exhibicionCommand.DeleteCategory(id);
         }
 
+        /// <summary>Borrar una clase de exhibición</summary>
+        /// <remarks>
+        /// La quita del catálogo. No se puede deshacer.
+        /// </remarks>
         [HttpDelete]
         [Route("DeleteClass/{id}")]
         public bool DeleteClass(string id)
@@ -159,6 +226,10 @@ namespace Migracion.Api.Controllers
             return _exhibicionCommand.DeleteClass(id);
         }
 
+        /// <summary>Borrar un tipo de exhibición</summary>
+        /// <remarks>
+        /// Lo quita del catálogo. No se puede deshacer.
+        /// </remarks>
         [HttpDelete]
         [Route("DeleteType/{id}")]
         public bool DeleteType(string id)
@@ -166,6 +237,10 @@ namespace Migracion.Api.Controllers
             return _exhibicionCommand.DeleteType(id);
         }
 
+        /// <summary>Quitar un tipo de una clase</summary>
+        /// <remarks>
+        /// Borra la pareja; la clase y el tipo siguen existiendo.
+        /// </remarks>
         [HttpDelete]
         [Route("DeleteClassType/{idclass}/{idType}")]
         public bool DeleteClassType(int idclass, int idType)
@@ -173,6 +248,10 @@ namespace Migracion.Api.Controllers
             return _exhibicionCommand.DeleteClassType(idclass, idType);
         }
 
+        /// <summary>Actualizar un estado de exhibición</summary>
+        /// <remarks>
+        /// Busca el estado por su identificador y guarda los datos enviados.
+        /// </remarks>
         [HttpPut]
         [Route("UpdatetStatus")]
         public bool UpdatetStatus(mob_rstatusexhibicionE item)
@@ -180,6 +259,10 @@ namespace Migracion.Api.Controllers
             return _exhibicionCommand.UpdatetStatus(item);
         }
 
+        /// <summary>Actualizar una categoría de exhibición</summary>
+        /// <remarks>
+        /// Busca la categoría por su identificador y guarda los datos enviados.
+        /// </remarks>
         [HttpPut]
         [Route("UpdatetCategory")]
         public bool UpdatetCategory(mob_rcategoriaexhibicionE item)
@@ -187,6 +270,10 @@ namespace Migracion.Api.Controllers
             return _exhibicionCommand.UpdatetCategory(item);
         }
 
+        /// <summary>Actualizar una clase de exhibición</summary>
+        /// <remarks>
+        /// Busca la clase por su identificador y guarda los datos enviados.
+        /// </remarks>
         [HttpPut]
         [Route("UpdatetClass")]
         public bool UpdatetClass(mob_rclasexhibicionE item)
@@ -194,6 +281,10 @@ namespace Migracion.Api.Controllers
             return _exhibicionCommand.UpdatetClass(item);
         }
 
+        /// <summary>Actualizar un tipo de exhibición</summary>
+        /// <remarks>
+        /// Busca el tipo por su identificador y guarda los datos enviados.
+        /// </remarks>
         [HttpPut]
         [Route("UpdatetType")]
         public bool UpdatetType(mob_rtipoexhibicionE item)
@@ -201,6 +292,10 @@ namespace Migracion.Api.Controllers
             return _exhibicionCommand.UpdatetType(item);
         }
 
+        /// <summary>Actualizar una pareja clase y tipo</summary>
+        /// <remarks>
+        /// Busca la pareja por clase y tipo.
+        /// </remarks>
         [HttpPut]
         [Route("UpdatetClassType")]
         public bool UpdatetClassType(mob_rclasetipoeexhibicionE item)
@@ -208,6 +303,10 @@ namespace Migracion.Api.Controllers
             return _exhibicionCommand.UpdatetClassType(item);
         }
 
+        /// <summary>Listar los tipos de una clase</summary>
+        /// <remarks>
+        /// Devuelve solo los códigos de los tipos que admite la clase.
+        /// </remarks>
         [HttpGet]
         [Route("GetTypeClassListByidClass/{cmpy}/{idClase}")]
         public async Task<List<mob_rclasetipoeexhibicionE>> GetTypeClassListByidClass(string cmpy, int idClase)
@@ -218,6 +317,11 @@ namespace Migracion.Api.Controllers
             return responseJson;
         }
 
+        /// <summary>Listar las exhibiciones entre dos fechas</summary>
+        /// <remarks>
+        /// Devuelve cada exhibición con cliente, vendedor, clase, tipo, estado y ubicación, ya con sus nombres.
+        /// No incluye las fotos.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}/{fecIni}/{fecFin}")]
         public async Task<List<ExhibicionDtoE>> GetList(string cmpy,string fecIni, string fecFin)
@@ -226,6 +330,11 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Buscar las fotos de una exhibición de un cliente</summary>
+        /// <remarks>
+        /// Es una consulta: no modifica nada. Todos los filtros son obligatorios: fechas, cliente, sucursal,
+        /// clase, tipo, línea y sublínea.
+        /// </remarks>
         [HttpPost]
         [Route("GetPhotosByCustList")]
         public async Task<List<mob_rexhibicionfotoE>> GetPhotosByCustList([FromBody] FilterExhibicionesFotosDto item)
@@ -234,6 +343,10 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Listar las fotos de una exhibición</summary>
+        /// <remarks>
+        /// Devuelve la referencia de cada foto de la exhibición indicada.
+        /// </remarks>
         [HttpGet]
         [Route("GetPhotosList/{cod_exh}")]
         public async Task<List<mob_rexhibicionfotoE>> GetPhotosList(string cod_exh)
@@ -242,6 +355,10 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Aprobar o rechazar una exhibición</summary>
+        /// <remarks>
+        /// Cambia el estado y guarda la observación, quién lo hizo y la fecha.
+        /// </remarks>
         [HttpPut]
         [Route("UpdatetStatusExhibicion")]
         public bool UpdatetStatusExhibicion([FromBody] UpdateExhibicionStatus item)
@@ -249,6 +366,11 @@ namespace Migracion.Api.Controllers
             return _exhibicionCommand.UpdateStatuExhibicion(item);
         }
 
+        /// <summary>Buscar exhibiciones con filtros</summary>
+        /// <remarks>
+        /// Es una consulta: no modifica nada. Las fechas y la compañía son obligatorias; el resto son filtros
+        /// opcionales. Las listas que no se usan deben ir vacías (`[]`), no omitirse.
+        /// </remarks>
         [HttpPost]
         [Route("GetFiltersList")]
         public async Task<List<ExhibicionDtoE>> GetFiltersList([FromBody] FilterExhibicionesDto filter)
@@ -338,6 +460,10 @@ namespace Migracion.Api.Controllers
             return lstResultFilter;
         }
 
+        /// <summary>Consultar la fecha de la última exhibición</summary>
+        /// <remarks>
+        /// Devuelve la fecha de la exhibición más reciente de la compañía.
+        /// </remarks>
         [HttpGet]
         [Route("GetLastItem/{cmpy}")]
         public async Task<DateTime> GetLastItem(string cmpy)
@@ -353,6 +479,11 @@ namespace Migracion.Api.Controllers
             }
         }
 
+        /// <summary>Listar las exhibiciones con sus fotos</summary>
+        /// <remarks>
+        /// Es una consulta: no modifica nada. Usa el mismo cuerpo que `GetFiltersList`, pero solo aplica la
+        /// compañía, las fechas y los usuarios.
+        /// </remarks>
         [HttpPost]
         [Route("GetListWithPhotos")]
         public async Task<List<ExhibicionesFotosAllDto>> GetListWithPhotos([FromBody] FilterExhibicionesDto filter)

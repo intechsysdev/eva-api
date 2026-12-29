@@ -12,6 +12,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Notas crédito aplicadas a facturas en un recaudo.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -24,6 +25,10 @@ namespace Migracion.Api.Controllers
             _notasCreditosQueries = notasCreditosQueries;
         }
 
+        /// <summary>Consultar una nota crédito aplicada</summary>
+        /// <remarks>
+        /// Busca por factura, número de recibo y fecha.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}/{reg}/{inv}/{num}/{teri}/{date}")]
         public async Task<List<mob_rcredapplE>> GetList(string cmpy, string reg, string inv, string num, string teri, string date)
@@ -32,6 +37,11 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Aplicar una nota crédito a una factura</summary>
+        /// <remarks>
+        /// Si ya existe un registro con la misma clave (compañía, factura, número, territorio y fecha), no lo
+        /// modifica y responde `0`. Devuelve `1` cuando lo guardó.
+        /// </remarks>
         [HttpPost]
         [Route("Insert")]
         public int Insert(mob_rcredapplE notaCredito)

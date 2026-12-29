@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Agrupación de canales de venta.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -20,6 +21,10 @@ namespace Migracion.Api.Controllers
         {
             _gruposCanalQueries = gruposCanalQueries;
         }
+        /// <summary>Listar los grupos de canal</summary>
+        /// <remarks>
+        /// Devuelve los grupos de canal de la compañía.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<grupo_canalE>> GetList(string cmpy)
@@ -29,6 +34,10 @@ namespace Migracion.Api.Controllers
 
         }
 
+        /// <summary>Listar los grupos de canal de un empleado</summary>
+        /// <remarks>
+        /// Devuelve los grupos de canal a los que pertenecen los clientes del empleado.
+        /// </remarks>
         [HttpGet]
         [Route("GetListByIdentity/{code}")]
         public async Task<List<grupo_canalE>> GetListByIdentity(string code)

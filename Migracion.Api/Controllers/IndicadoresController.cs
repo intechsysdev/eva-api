@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Conceptos de indicadores por cliente.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,11 @@ namespace Migracion.Api.Controllers
             _indicadoresQueries = indicadoresQueries;
         }
 
+        /// <summary>Listar los conceptos con indicadores de un vendedor</summary>
+        /// <remarks>
+        /// Devuelve los conceptos disponibles, sin repetir. Con cada uno se consulta después
+        /// `IndicaCliente/GetList`.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}/{codusu}")]
         public async Task<List<mob_indicadoresE>> GetList(string cmpy, string codusu)

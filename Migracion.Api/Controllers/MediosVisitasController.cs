@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Catálogo de medios de visita.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _mediosVisitaQueries = mediosVisitaQueries;
         }
 
+        /// <summary>Listar los medios de visita</summary>
+        /// <remarks>
+        /// Devuelve las formas de atender una visita, por ejemplo la presencial.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_rmediovisitaE>> GetList(string cmpy)

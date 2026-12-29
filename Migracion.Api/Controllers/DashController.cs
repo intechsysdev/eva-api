@@ -10,6 +10,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Cumplimiento de cuota mes a mes.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -22,6 +23,11 @@ namespace Migracion.Api.Controllers
             _dashQueries = dashQueries;
         }
 
+        /// <summary>Consultar el cumplimiento de los últimos 24 meses</summary>
+        /// <remarks>
+        /// Devuelve la cuota, la venta real y el porcentaje de cumplimiento por mes, del más reciente al más
+        /// antiguo.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}/user/{codusu}")]
         public async Task<List<dash_E>> GetList(string cmpy,string codusu)

@@ -11,6 +11,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Catálogo de mercados y submercados.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -23,6 +24,10 @@ namespace Migracion.Api.Controllers
             _mercadosQueries = mercadosQueries;
         }
 
+        /// <summary>Listar los mercados</summary>
+        /// <remarks>
+        /// Devuelve los mercados de la compañía.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_mercadoE>> GetList(string cmpy)
@@ -31,6 +36,10 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Listar los submercados</summary>
+        /// <remarks>
+        /// Devuelve los submercados con el mercado al que pertenecen.
+        /// </remarks>
         [HttpGet]
         [Route("GetListSubmercados/{cmpy}")]
         public async Task<List<mob_submercadoE>> GetListSubmercados(string cmpy)

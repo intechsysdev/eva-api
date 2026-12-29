@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Catálogo de tipos de imagen.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _tipoImagenesQueries = tipoImagenesQueries;
         }
 
+        /// <summary>Listar los tipos de imagen</summary>
+        /// <remarks>
+        /// Devuelve la clasificación de las imágenes de un contacto.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_rtipoimagenE>> GetList(string cmpy)

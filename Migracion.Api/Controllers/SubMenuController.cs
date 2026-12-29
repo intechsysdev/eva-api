@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Opciones de segundo nivel del menú de la app.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,11 @@ namespace Migracion.Api.Controllers
             _subMenuQueries = subMenuQueries;
         }
 
+        /// <summary>Consultar los submenús de un perfil</summary>
+        /// <remarks>
+        /// Devuelve los submenús habilitados para el perfil, con sus textos en el idioma pedido y su ícono
+        /// móvil. Aunque la ruta dice `CodUsu`, el filtro es por **perfil**, no por usuario.
+        /// </remarks>
         [HttpGet]
         [Route("GetListByCodUsu/{cmpy}/{codPer}/{idioma}")]
         public async Task<List<mob_rsubmenuE>> GetListByCodUsu(string cmpy, string codPer, string idioma)

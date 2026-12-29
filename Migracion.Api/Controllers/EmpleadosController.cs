@@ -11,6 +11,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Empleados asociados a clientes, con su región.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -23,6 +24,11 @@ namespace Migracion.Api.Controllers
             _empleadosQueries = empleadosQueries;
         }
 
+        /// <summary>Consultar un empleado por su código</summary>
+        /// <remarks>
+        /// Devuelve el nombre del empleado y las regiones de los clientes que tiene asignados. Puede traer
+        /// varias filas: una por región.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{empleado}")]
         public async Task<List<EmpleadosE>> GetList(string empleado)

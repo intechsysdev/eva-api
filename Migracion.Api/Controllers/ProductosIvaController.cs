@@ -13,6 +13,7 @@ using System.Threading.Tasks;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Impuesto de los productos de cada vendedor.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -25,6 +26,10 @@ namespace Migracion.Api.Controllers
             _productosIvaQueries = productosIvaQueries;
         }
 
+        /// <summary>Consultar el impuesto de los productos de un vendedor</summary>
+        /// <remarks>
+        /// Devuelve cada producto asignado al vendedor con su impuesto.
+        /// </remarks>
         [HttpGet]
         [Route("GetListByVendedor/{cmpy}/{codUsu}")]
         public async Task<List<mob_rprodvendedorDto>> GetListByVendedor(string cmpy, string codUsu)

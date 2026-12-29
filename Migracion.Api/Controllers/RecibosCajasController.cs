@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Recibos de caja, descuentos por pronto pago y su PDF.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -23,6 +24,10 @@ namespace Migracion.Api.Controllers
             _recibosCajasQueries = recibosCajasQueries;
         }
 
+        /// <summary>Consultar el encabezado de un recibo de caja</summary>
+        /// <remarks>
+        /// Devuelve el recibo con sus datos de pronto pago.
+        /// </remarks>
         [HttpGet]
         [Route("GetListProntoPago/{cmpy}/{reg}/{teri}/{num}/{entdt}")]
         public async Task<List<mob_rcashrecpE>> GetListProntoPago(string cmpy, string reg, string teri, string num, string entdt)
@@ -31,6 +36,10 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Consultar una factura dentro de un recibo</summary>
+        /// <remarks>
+        /// Devuelve cuánto se aplicó del recibo a la factura indicada.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}/{reg}/{teri}/{num}/{inv}/{entdt}")]
         public async Task<List<mob_rcashapplE>> GetList(string cmpy, string reg, string teri, string num, string inv, string entdt)
@@ -39,6 +48,11 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Guardar el encabezado de un recibo de caja</summary>
+        /// <remarks>
+        /// Las facturas se envían aparte con `Insert`. Si ya existe un registro con la misma clave (compañía,
+        /// región, territorio, número y fecha), no lo modifica y responde `0`. Devuelve `1` cuando lo guardó.
+        /// </remarks>
         [HttpPost]
         [Route("InsertProntoPago")]
         public int InsertProntoPago(mob_rcashrecpE prontoPago)
@@ -46,6 +60,12 @@ namespace Migracion.Api.Controllers
             return _recibosCajasQueries.InsertProntoPago(prontoPago);
         }
 
+        /// <summary>Aplicar un recibo a una factura</summary>
+        /// <remarks>
+        /// Guarda una factura pagada con el recibo; se llama una vez por factura. Si ya existe un registro con
+        /// la misma clave (compañía, región, territorio, número, factura y fecha), no lo modifica y responde
+        /// `0`. Devuelve `1` cuando lo guardó.
+        /// </remarks>
         [HttpPost]
         [Route("Insert")]
         public int Insert(mob_rcashapplE recibo)
@@ -53,6 +73,11 @@ namespace Migracion.Api.Controllers
             return _recibosCajasQueries.Insert(recibo);
         }
 
+        /// <summary>Descargar un recibo de caja en PDF</summary>
+        /// <remarks>
+        /// Genera el PDF en el momento y lo devuelve como archivo (`application/pdf`). Responde 400 con el
+        /// motivo si no se puede generar.
+        /// </remarks>
         [HttpGet]
         [Route("GenerarReciboCajaPdf/{cmpy}/{reg}/{teri}/{num}/{cust}/{succli}")]
         public async Task<IActionResult> GenerarReciboCajaPdf(string cmpy, string reg, string teri, string num, string cust, string succli)

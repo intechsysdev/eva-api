@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Bancos y cuentas para recibir pagos.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _BancosQueries = BancosQueries;
         }
 
+        /// <summary>Listar los bancos</summary>
+        /// <remarks>
+        /// Devuelve los bancos que se pueden elegir al registrar un pago.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_rbancosE>> GetList(string cmpy)
@@ -28,6 +33,10 @@ namespace Migracion.Api.Controllers
             return await _BancosQueries.GetList(cmpy);
         }
 
+        /// <summary>Listar las cuentas para consignar</summary>
+        /// <remarks>
+        /// Devuelve las cuentas bancarias de la compañía donde se puede consignar.
+        /// </remarks>
         [HttpGet]
         [Route("GetListConsignaciones/{cmpy}")]
         public async Task<List<mob_bankacctE>> GetListConsignaciones(string cmpy)

@@ -4,11 +4,15 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Los comentarios /// son el texto de /docs. 1591: no exigirlos en todo lo público -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.5" />
     <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.0" />
+    <PackageReference Include="Scalar.AspNetCore" Version="3.6.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.1" />
   </ItemGroup>
 
@@ -19,6 +23,8 @@
   <ItemGroup>
     <!-- Explorador web de herramientas MCP (/mcp-ui): va dentro del dll -->
     <EmbeddedResource Include="Mcp\McpUi.html" />
+    <!-- Introducción de la documentación (/docs) -->
+    <EmbeddedResource Include="Documentacion\Guia.md" />
   </ItemGroup>
 
   <ItemGroup>

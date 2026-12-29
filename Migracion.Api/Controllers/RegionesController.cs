@@ -13,6 +13,7 @@ using System.Threading.Tasks;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Catálogo de regiones.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -25,6 +26,10 @@ namespace Migracion.Api.Controllers
             _regionesQueries = regionesQueries;
         }
 
+        /// <summary>Listar las regiones</summary>
+        /// <remarks>
+        /// Devuelve las regiones que tienen usuarios asignados. No recibe parámetros.
+        /// </remarks>
         [HttpGet]
         [Route("GetList")]
         public async Task<List<RegionE>> GetList()

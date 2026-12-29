@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Catálogo de tipos de documento de identidad.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _tiposDocumentosQueries = tiposDocumentosQueries;
         }
 
+        /// <summary>Listar los tipos de documento activos</summary>
+        /// <remarks>
+        /// Devuelve los tipos de documento para clientes y contactos. Solo trae los activos.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_tipodocE>> GetList(string cmpy)

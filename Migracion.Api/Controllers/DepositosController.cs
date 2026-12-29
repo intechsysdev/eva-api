@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Depósitos que despachan las transferencias.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _depositosQueries = depositosQueries;
         }
 
+        /// <summary>Listar los depósitos</summary>
+        /// <remarks>
+        /// Devuelve los depósitos de la compañía.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_depositosE>> GetList(string cmpy)

@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Catálogo de canales de venta.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _canalesQueries = canalesQueries;
         }
 
+        /// <summary>Listar los canales</summary>
+        /// <remarks>
+        /// Devuelve los tipos de cliente (canales) de la compañía.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_rcusttypeE>> GetList(string cmpy)

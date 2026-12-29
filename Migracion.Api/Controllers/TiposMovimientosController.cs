@@ -13,6 +13,7 @@ using System.Threading.Tasks;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Catálogo de documentos que se pueden generar en una visita.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -25,6 +26,11 @@ namespace Migracion.Api.Controllers
             _tipoMovimientosQueries = tipoMovimientosQueries;
         }
 
+        /// <summary>Listar los tipos de movimiento</summary>
+        /// <remarks>
+        /// Devuelve los tipos de documento con los que se clasifica cada movimiento de una visita. No recibe
+        /// parámetros.
+        /// </remarks>
         [HttpGet]
         [Route("GetList")]
         public async Task<List<mob_docvisitaE>> GetList()

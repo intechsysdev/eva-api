@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Catálogo de fabricantes para el chequeo de precios.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _fabricantesQueries = fabricantesQueries;
         }
 
+        /// <summary>Listar los fabricantes</summary>
+        /// <remarks>
+        /// Devuelve los fabricantes que se pueden elegir en un chequeo.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_rfabricanteE>> GetList(string cmpy)

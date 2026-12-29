@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.Extensions.Configuration;
-using Microsoft.OpenApi.Models;
+using Migracion.Api.Documentacion;
 using Migracion.Api.Handlers;
 using Migracion.Api.HealthChecks;
 using Migracion.Api.Logging;
@@ -41,10 +41,6 @@ catch
 // Add services to the container.
 
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
-
 
 builder.Services.AddDbContext<ApplicationDbContext>(
 options => options.UseDb2(
@@ -179,35 +175,8 @@ builder.Services.AddResponseCompression(options =>
     });
 });
 
-builder.Services.AddSwaggerGen(c =>
-{
-
-    c.SwaggerDoc("v1", new OpenApiInfo { Title = "EVA API v2" });
-    c.AddSecurityDefinition("basic", new OpenApiSecurityScheme
-    {
-        Name = "Authorization",
-        Type = SecuritySchemeType.Http,
-        Scheme = "basic",
-        In = ParameterLocation.Header,
-        Description = "Basic Auth Header"
-    });
-
-    c.AddSecurityRequirement(new OpenApiSecurityRequirement {
-                    {
-                        new OpenApiSecurityScheme
-                        {
-                          Reference = new OpenApiReference
-                          {
-                           Type = ReferenceType.SecurityScheme,
-                           Id = "basic"
-                           }
-                          },
-                        new string[]{ }
-
-                    }
-
-                 });
-});
+// Documentación: página en /docs y contrato en /swagger/v1/swagger.json. Ver Documentacion/README.md
+builder.AddEvaDocumentacion();
 
 // Servidor MCP (/mcp): consultas de solo lectura para modelos de IA. Ver Mcp/README.md
 builder.AddEvaMcp();
@@ -249,10 +218,7 @@ app.Logger.LogInformation("CORS: orígenes permitidos {Origenes}",
 // Debe ir de primero para capturar cualquier excepción del pipeline
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
-app.UseSwagger();
-app.UseSwaggerUI();
-
-app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "EVA.API V2"));
+app.UseEvaDocumentacion();
 app.UseHttpsRedirection();
 
 // Antes de la autenticación y del rate limiter: la verificación previa (OPTIONS)
@@ -266,5 +232,6 @@ app.UseResponseCompression();
 app.MapControllers();
 app.MapHealthChecks("/health").DisableRateLimiting();
 app.MapEvaMcp();
+app.MapEvaDocumentacion();
 
 app.Run();

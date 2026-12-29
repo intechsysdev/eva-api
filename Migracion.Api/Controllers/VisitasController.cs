@@ -13,6 +13,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Visitas realizadas por los vendedores: registro desde la app y consultas para el portal.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -25,6 +26,11 @@ namespace Migracion.Api.Controllers
             _visitasQueries = visitasQueries;
         }
 
+        /// <summary>Listar las visitas de un territorio entre dos fechas</summary>
+        /// <remarks>
+        /// Devuelve las visitas sin cruzar con otros datos. En las visitas, el campo de usuario guarda el
+        /// **territorio** del vendedor; el código del usuario queda en `rvis_enter`.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{codUsu}/{fecvis}/{fecvisFin}")]
         public async Task<List<mob_rvisitaE>> GetList(string codUsu,  string fecvis, string fecvisFin )
@@ -33,6 +39,13 @@ namespace Migracion.Api.Controllers
             
         }
 
+        /// <summary>Registrar una visita</summary>
+        /// <remarks>
+        /// Guarda un movimiento de la visita (la visita, un pedido, un recaudo, una devolución...). Una misma
+        /// visita genera un registro por cada movimiento. Si ya existe un registro con la misma clave
+        /// (compañía, territorio, consecutivo y fecha), no lo modifica y responde `0`. Devuelve `1` cuando lo
+        /// guardó.
+        /// </remarks>
         [HttpPost]
         [Route("Insert")]
         public int Insert(mob_rvisitaE item)
@@ -40,6 +53,15 @@ namespace Migracion.Api.Controllers
             return _visitasQueries.Insert(item);
         }
 
+        /// <summary>Consultar el detalle de las visitas</summary>
+        /// <remarks>
+        /// Es una consulta: no modifica nada. Devuelve **un registro por movimiento**, con cliente, vendedor,
+        /// medio, motivo, acción y duración.
+        ///
+        /// Las fechas van en `fecIni` y `fecFin`; el resto son filtros opcionales. Las listas que no se usan
+        /// deben ir vacías (`[]`), no omitirse. Para limitar a un cliente use `custFiltro` y `succliFiltro`:
+        /// `codCust` no filtra, solo elige la cartera según el perfil.
+        /// </remarks>
         [HttpPost]
         [Route("GetListCompuesto")]
         public async Task<List<mob_rvisitsellerDto>> GetListCompuesto([FromBody] FiltersDetalleDto filters)
@@ -92,6 +114,14 @@ namespace Migracion.Api.Controllers
             return lstResultFilter;
         }
 
+        /// <summary>Consultar las visitas agrupadas por cliente y día</summary>
+        /// <remarks>
+        /// Es una consulta: no modifica nada. Junta los movimientos del mismo cliente en el mismo día en **un
+        /// solo registro**, con hora de inicio, hora de fin y duración.
+        ///
+        /// Usa el mismo cuerpo que `GetListCompuesto`, pero solo aplica territorios, ciudades, horas y
+        /// duración.
+        /// </remarks>
         [HttpPost]
         [Route("GetListCompuestoGroup")]
         public async Task<List<mob_rvisitsellerGroupDto>> GetListCompuestoGroup([FromBody] FiltersDetalleDto filters)
@@ -121,6 +151,11 @@ namespace Migracion.Api.Controllers
             return lstResultFilter;
         }
 
+        /// <summary>Consultar las visitas agrupadas para compararlas con el rutero</summary>
+        /// <remarks>
+        /// Es una consulta: no modifica nada. Devuelve las visitas agrupadas por cliente y día de los usuarios
+        /// indicados. El portal la cruza con el rutero para mostrar visitas cumplidas, pendientes y extra ruta.
+        /// </remarks>
         [HttpPost]
         [Route("GetListCompuestoRutasGroup")]
         public async Task<List<mob_rvisitsellerGroupDto>> GetListCompuestoRutasGroup([FromBody] FiltersDetalleDto filters)
@@ -151,6 +186,11 @@ namespace Migracion.Api.Controllers
         }
 
 
+        /// <summary>Consultar el resumen de visitas por vendedor</summary>
+        /// <remarks>
+        /// Es una consulta: no modifica nada. Devuelve por vendedor la cantidad de visitas, la primera y la
+        /// última hora y el tiempo total. Permite filtrar además por perfil y por cantidad de visitas.
+        /// </remarks>
         [HttpPost]
         [Route("GetListSummary")]
         public async Task<List<mob_rvisitSummaryDto>> GetListSummary([FromBody] FiltersDto filters)

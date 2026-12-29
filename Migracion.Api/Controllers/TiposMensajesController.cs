@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Catálogo de tipos de mensaje.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _tiposMensajesQueries = tiposMensajesQueries;
         }
 
+        /// <summary>Listar los tipos de mensaje</summary>
+        /// <remarks>
+        /// Devuelve la clasificación que se puede dar a un mensaje.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_tipomensajesE>> GetList(string cmpy)

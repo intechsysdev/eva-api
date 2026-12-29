@@ -11,6 +11,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Reglas de descuento por pronto pago.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -24,6 +25,10 @@ namespace Migracion.Api.Controllers
             _reglasProntopagoQueries = reglasProntopagoQueries;
         }
 
+        /// <summary>Listar las reglas de pronto pago</summary>
+        /// <remarks>
+        /// Devuelve el porcentaje de descuento que corresponde a cada rango de días de pago.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_reglasprontopagoE>> GetList(string cmpy)

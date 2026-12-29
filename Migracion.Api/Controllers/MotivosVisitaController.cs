@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Catálogo de motivos de visita.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _motivisQueries = motivisQueries;
         }
 
+        /// <summary>Listar los motivos de visita activos</summary>
+        /// <remarks>
+        /// Devuelve para qué se hace la visita. Solo trae los motivos activos.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_motivisE>> GetList(string cmpy)

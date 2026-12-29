@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Catálogo de motivos de no compra.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _motivosQueries = motivosQueries;
         }
 
+        /// <summary>Listar los motivos de no compra activos</summary>
+        /// <remarks>
+        /// Devuelve las razones por las que un cliente no compró en la visita. Solo trae los motivos activos.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}")]
         public async Task<List<mob_motivosE>> GetList(string cmpy)

@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace Migracion.Api.Controllers
 {
+    /// <summary>Cuotas de venta por cliente y producto.</summary>
     [Authorize]
     [Route("api/v1/[controller]")]
     [ApiController]
@@ -21,6 +22,10 @@ namespace Migracion.Api.Controllers
             _cuotasAsesoriasQueries = cuotasAsesoriasQueries;
         }
 
+        /// <summary>Listar las cuotas de un usuario</summary>
+        /// <remarks>
+        /// Devuelve las cuotas por cliente y producto asignadas al usuario.
+        /// </remarks>
         [HttpGet]
         [Route("GetList/{cmpy}/{codusu}")]
         public async Task<List<mob_rcliproE>> GetList(string cmpy, string codusu)
